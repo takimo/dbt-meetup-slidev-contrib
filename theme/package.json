@@ -1,0 +1,17 @@
+{
+  "name": "slidev-theme-dbt-meetup-unofficial",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial Slidev theme that recreates the dbt Community Meetup presentation template",
+  "keywords": ["slidev-theme", "slidev"],
+  "engines": { "slidev": ">=53.0.0" },
+  "slidev": {
+    "colorSchema": "dark",
+    "defaults": {
+      "aspectRatio": "16/9",
+      "canvasWidth": 960,
+      "fonts": { "sans": "Poppins", "mono": "IBM Plex Mono", "weights": "400,500,600" },
+      "transition": "none"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+node_modules
+dist
+.slidev
+*.local
+
+# dbt Labs assets are NOT committed. They are extracted locally from your own copy of the
+# official template with tools/extract_assets.py (see README).
+theme/assets/*.png
+theme/assets/icons/
+public/qr/
+public/images/

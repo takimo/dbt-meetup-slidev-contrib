@@ -1,0 +1,19 @@
+{
+  "name": "dbt-meetup-slidev-unofficial",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "uv run --with pillow tools/extract_assets.py",
+    "slidev": "slidev",
+    "dev": "slidev slides.md --open",
+    "build": "slidev build slides.md",
+    "export": "slidev export slides.md --output dist/template.pdf"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.2.1",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.50.0"
+  }
+}

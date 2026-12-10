@@ -1,0 +1,84 @@
+/* Values follow the 2026 dbt Community Meetup template (Google Slides). 1pt = 4/3 px on a 960x540 canvas. */
+:root {
+  --dbt-orange: #fe6703;
+  --dbt-black: #000000;
+  --dbt-white: #ffffff;
+  --dbt-grey: #b7b7b7;
+  --dbt-inset: 9.6px; /* default text box inset (91425 EMU) */
+}
+
+.slidev-layout.dbt {
+  position: relative;
+  width: 100%; height: 100%;
+  padding: 0;
+  background: var(--dbt-black);
+  color: var(--dbt-white);
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;            /* 12pt body */
+  line-height: 1.35;
+  overflow: hidden;
+}
+
+/* ---------- chrome ---------- */
+.dbt-chrome, .dbt-full { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dbt-badge { position: absolute; left: 734px; top: 41px; width: 178px; height: 178px; }
+.dbt-mark { position: absolute; left: 13px; top: 505px; width: 23px; height: 21px; object-fit: contain; object-position: left center; }
+.dbt-number {
+  position: absolute; left: 889px; top: 499px; width: 58px; height: 41px;
+  padding: var(--dbt-inset); display: flex; align-items: center; justify-content: flex-end;
+  font-family: 'IBM Plex Mono', monospace; font-size: 10.67px; /* 8pt */
+}
+.dbt-number.dark { color: var(--dbt-black); }
+
+/* ---------- boxes ---------- */
+.dbt .box { position: absolute; padding: var(--dbt-inset); z-index: 1; }
+.dbt .box > :first-child { margin-top: 0; }
+.dbt .box > :last-child { margin-bottom: 0; }
+.dbt .box.center { display: flex; flex-direction: column; justify-content: center; text-align: center; }
+
+/* ---------- typography ---------- */
+.dbt h1, .dbt .title {
+  font-family: 'Poppins', sans-serif; font-weight: 600;
+  font-size: 42.67px;          /* 32pt */
+  line-height: 1.2; margin: 0; color: var(--dbt-white); letter-spacing: 0;
+}
+.dbt h2 { font-weight: 600; font-size: 24px; line-height: 1.25; margin: 0; }
+.dbt h3 { font-weight: 600; font-size: 21.33px; color: var(--dbt-orange); margin: 0 0 13px; line-height: 1.3; } /* 16pt accent */
+.dbt h4 { font-weight: 600; font-size: 16px; margin: 0 0 16px; }
+.dbt p { margin: 0 0 16px; }
+.dbt strong { font-weight: 600; }
+.dbt a { color: var(--dbt-orange); text-decoration: none; border: none; }
+.dbt small, .dbt .small { font-size: 13.33px; } /* 10pt */
+/* white highlighter used by the template for copy-paste values (e.g. the Slack join instructions) */
+.dbt .hl { background: var(--dbt-white); color: var(--dbt-black); font-weight: 600; padding: 0 1px; }
+.dbt .hl a { color: inherit; }
+.dbt code { font-family: 'IBM Plex Mono', monospace; background: none; color: var(--dbt-orange); padding: 0; font-size: inherit; }
+.dbt ul { list-style: none; padding: 0; margin: 0 0 16px; }
+.dbt ul > li { position: relative; padding-left: 48px; margin: 0; }
+.dbt ul > li::before { content: '●'; position: absolute; left: 16px; top: 0; font-family: Arial, sans-serif; }
+.dbt ol { padding-left: 48px; margin: 0 0 16px; }
+.dbt .mono-accent { font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: var(--dbt-orange); font-size: 13.33px; } /* 10pt */
+.dbt .subtitle { font-weight: 400; font-size: 21.33px; line-height: 1.35; } /* 16pt */
+
+/* ---------- photos ---------- */
+.dbt-photo { position: absolute; overflow: hidden; z-index: 1; }
+.dbt-photo.rounded { border-radius: 16px; }
+.dbt-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dbt-photo.empty { display: none; } /* empty picture placeholders are invisible, like in Google Slides */
+
+/* ---------- misc components ---------- */
+.dbt .callout {
+  position: absolute; z-index: 1; background: var(--dbt-orange); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-weight: 500; font-size: 16px; padding: 9.6px 24px; color: var(--dbt-white);
+}
+.dbt .callout > :last-child { margin-bottom: 0; }
+.dbt .qr { position: absolute; left: 548px; top: 129px; width: 274px; height: 274px; z-index: 1; object-fit: contain; }
+.dbt .qr.rounded { border-radius: 16px; }
+.dbt-icon { display: inline-block; vertical-align: middle; }
+.dbt-icon-grid { display: grid; grid-template-columns: repeat(21, 1fr); gap: 23px 10px; }
+.dbt-icon-grid figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.dbt-icon-grid img { width: 24px; height: 24px; }
+.dbt-icon-grid.labels { row-gap: 9px; }
+.dbt-icon-grid.labels { gap: 2px 4px; }
+.dbt-icon-grid figcaption { font-family: 'IBM Plex Mono', monospace; font-size: 7px; color: var(--dbt-grey); }
