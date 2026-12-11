@@ -46,13 +46,59 @@ Speakers: ...
 
 ## Layouts
 
-18 layouts cover every page of the official template. A few examples:
+18 layouts cover every page of the official template. → [Full reference](docs/layouts.md)
 
-| `cover` | `plan` | `speaker` | `facts` |
-|---|---|---|---|
-| ![](docs/layouts/cover.png) | ![](docs/layouts/plan.png) | ![](docs/layouts/speaker.png) | ![](docs/layouts/facts.png) |
+**cover**
 
-→ [Full layout reference with markdown examples](docs/layouts.md)
+```yaml
+---
+layout: cover
+---
+
+# Presentation Title Goes Here
+
+::subtitle::
+
+By Presenter Name
+```
+
+![cover](docs/layouts/cover.png)
+
+**speaker**
+
+```yaml
+---
+layout: speaker
+name: Speaker Name
+role: Speaker Title, Company Name
+photo: /images/speaker.jpg
+---
+
+Extra text here if needed
+```
+
+![speaker](docs/layouts/speaker.png)
+
+**facts**
+
+```yaml
+---
+layout: facts
+---
+
+# Title goes here with some facts
+
+::subtitle::
+
+Copy to support the statement above.
+
+::body::
+
+- Bullet point here
+- Bullet point here
+```
+
+![facts](docs/layouts/facts.png)
 
 ## Make a deck
 
