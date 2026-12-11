@@ -59,7 +59,7 @@ layout: cover
 
 ::subtitle::
 
-By Presenter Name
+By Presenter Name or supporting subhead
 ```
 
 ![cover](docs/layouts/cover.png)
@@ -71,7 +71,7 @@ By Presenter Name
 layout: speaker
 name: Speaker Name
 role: Speaker Title, Company Name
-photo: /images/speaker.jpg
+photo: /images/speaker-placeholder.png
 ---
 
 Extra text here if needed
@@ -94,6 +94,9 @@ Copy to support the statement above.
 
 ::body::
 
+Add bullet points or short sentences here to support the headline and subhead
+
+- Bullet point here
 - Bullet point here
 - Bullet point here
 ```
