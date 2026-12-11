@@ -8,6 +8,8 @@ The official template is great and keeps getting better. Building a deck for eac
 manual work, especially when the template is updated. This theme turns it into Markdown so organizers —
 or an AI agent like Claude Code — can create and update event decks in minutes.
 
+![Demo: creating a meetup deck with Claude Code](docs/demo.gif)
+
 ## Quick start
 
 Requires Node.js ≥ 22, pnpm, and [uv](https://docs.astral.sh/uv/).
