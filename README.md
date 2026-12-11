@@ -44,6 +44,16 @@ Speakers: ...
 
 [CLAUDE.md](CLAUDE.md) lists all 18 layouts and how they map to the original template pages.
 
+## Layouts
+
+18 layouts cover every page of the official template. A few examples:
+
+| `cover` | `plan` | `speaker` | `facts` |
+|---|---|---|---|
+| ![](docs/layouts/cover.png) | ![](docs/layouts/plan.png) | ![](docs/layouts/speaker.png) | ![](docs/layouts/facts.png) |
+
+→ [Full layout reference with markdown examples](docs/layouts.md)
+
 ## Make a deck
 
 ```sh
