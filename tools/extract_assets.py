@@ -2,8 +2,10 @@
 
 Usage:
   pnpm assets path/to/template.pptx
-  (= uv run --with pillow tools/extract_assets.py path/to/template.pptx)
+  pnpm assets https://docs.google.com/presentation/d/<ID>/edit
+  (= uv run --with pillow tools/extract_assets.py <path-or-url>)
 
+A Google Slides URL is automatically converted to an export URL and downloaded.
 Images are resolved by *layout name* and *slide text*, not by media file number, so the script keeps
 working when the upstream template is re-exported. It also writes tools/template-manifest.txt
 (page list + image hashes, no image data) so that `git diff` shows what changed upstream (see UPDATING.md).
@@ -12,6 +14,8 @@ import hashlib
 import io
 import re
 import sys
+import tempfile
+import urllib.request
 import zipfile
 from pathlib import Path, PurePosixPath
 
@@ -19,7 +23,24 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 EMU_PER_PX = 9144000 / 960
-z = zipfile.ZipFile(sys.argv[1])
+
+arg = sys.argv[1] if len(sys.argv) > 1 else ""
+_tmp_file = None
+if arg.startswith("https://docs.google.com/presentation/"):
+    m = re.search(r"/presentation/d/([^/?#]+)", arg)
+    if not m:
+        sys.exit("ERROR: Could not extract presentation ID from URL")
+    export_url = f"https://docs.google.com/presentation/d/{m.group(1)}/export/pptx"
+    print(f"Downloading {export_url} …")
+    _tmp_file = tempfile.NamedTemporaryFile(suffix=".pptx", delete=False)
+    urllib.request.urlretrieve(export_url, _tmp_file.name)
+    pptx_path = _tmp_file.name
+elif arg:
+    pptx_path = arg
+else:
+    sys.exit("Usage: pnpm assets <path/to/template.pptx | https://docs.google.com/presentation/d/<ID>/...>")
+
+z = zipfile.ZipFile(pptx_path)
 warnings: list[str] = []
 written: dict[str, str] = {}
 
@@ -185,6 +206,9 @@ icons = {k: v for k, v in written.items() if "/icons/" in k}
 lines.append(f"theme/assets/icons/*  {len(icons)} files, combined "
              + hashlib.sha256("".join(f"{k}{v}" for k, v in sorted(icons.items())).encode()).hexdigest()[:12])
 (ROOT / "tools/template-manifest.txt").write_text("\n".join(lines) + "\n")
+
+if _tmp_file:
+    Path(_tmp_file.name).unlink(missing_ok=True)
 
 print(f"pages: {len(slides)}, assets: {len(written) - len(icons)}, icons: {len(icons)}")
 for w in warnings:
