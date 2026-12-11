@@ -1,5 +1,7 @@
 # dbt Meetup slides (unofficial Slidev recreation)
 
+Always respond in English in this repository.
+
 Slidev theme that recreates the dbt Community Meetup presentation template, so that meetup decks can be
 written as Markdown and created/edited by AI agents such as Claude Code.
 
