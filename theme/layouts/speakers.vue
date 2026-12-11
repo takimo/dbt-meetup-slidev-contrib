@@ -14,7 +14,7 @@ const grid = computed(() => props.speakers.length >= 3
   <div class="slidev-layout dbt dbt-speakers">
     <Chrome badge />
     <template v-for="(s, i) in speakers.slice(0, grid.xs.length)" :key="i">
-      <Photo :src="s.photo" :x="grid.xs[i][0]" :y="grid.py" :w="grid.photo" :h="grid.photo" />
+      <Photo :src="s.photo" :x="grid.xs[i][0]" :y="grid.py" :w="grid.photo" :h="grid.photo" :rounded="false" />
       <div class="box title" :style="{ left: `${grid.xs[i][1]}px`, top: `${grid.ny}px`, width: `${grid.nw}px`, height: `${grid.nh}px`, fontSize: `${grid.size}px` }">{{ s.name }}</div>
       <div class="box role" :style="{ left: `${grid.xs[i][1]}px`, top: `${grid.ry}px`, width: `${grid.nw}px` }">{{ s.role }}</div>
     </template>
